@@ -1,10 +1,8 @@
 # hoshino_XCW
 
-一款**自用**的xcwbot
+xcwbot
 
-作者因为原神跑路了~
-
-神里yyds
+正在进行AI进化
 
 [img](假装这里有个jpg)
 
