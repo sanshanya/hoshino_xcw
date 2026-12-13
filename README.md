@@ -39,12 +39,10 @@ Snapshot taken on **14 December 2026**. The [Git history](https://github.com/san
 | Metric | Count | Coverage |
 | --- | ---: | --- |
 | Release asset downloads | **4,771** | 17 assets across 11 [releases](https://github.com/sanshanya/hoshino_xcw/releases) |
-| Git clones | **39** | 28 Nov – 11 Dec 2026 UTC |
-| Unique cloners | **20** | Same 14-day window |
 | Stars | 225 | At snapshot |
 | Forks | 55 | At snapshot |
 
-Download counts sum GitHub release asset counters. They exclude automatic source archives and Git clones. [GitHub Traffic](https://github.com/sanshanya/hoshino_xcw/graphs/traffic) requires repository access and reports a rolling window. Lifetime clone totals are unavailable. Live badges may differ from this snapshot.
+Download counts include only assets uploaded to GitHub releases. Live badges may differ from this snapshot.
 
 ## Contributing
 
