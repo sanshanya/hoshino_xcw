@@ -1,5 +1,7 @@
 # XCW architecture
 
+See the [KSBot architecture reference (Chinese)](dsh-ksbot-architecture.md) for the upstream task lifecycle, memory, and approval model.
+
 **Design proposal · 14 December 2026**  
 Baseline [0581ebc](https://github.com/sanshanya/hoshino_xcw/tree/0581ebc) · [Project overview](../README.md)
 
