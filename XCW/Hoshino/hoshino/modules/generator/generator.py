@@ -12,6 +12,8 @@ from hoshino import R, Service, priv
 from hoshino.typing import CQEvent, MessageSegment
 from hoshino.util import pic2b64, FreqLimiter
 
+SIMHEI_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "fonts", "simhei.ttf"))
+
 sv_help = '''
 生成器s:
 [营销号 主体/事件/另一种说法] 营销号生成器
@@ -113,7 +115,7 @@ async def jc(bot, ev: CQEvent):
     arr = kw.split('/')
     image = Image.open(os.path.join(os.path.dirname(__file__),'jichou.jpg'))
     # 创建Font对象:
-    font = ImageFont.truetype(os.path.join(os.path.dirname(__file__),'simhei.ttf'), 80)
+    font = ImageFont.truetype(SIMHEI_PATH, 80)
     
     time = datetime.datetime.now().strftime('%Y年%m月%d日')
     msg = f'{time}，{arr[0]}，{arr[1]}，这个仇我先记下了'
@@ -182,8 +184,8 @@ async def friend(bot, ev: CQEvent):
     img_origin.paste(image, (0, 0), alpha_layer)
 
     # 创建Font对象:
-    font = ImageFont.truetype(os.path.join(os.path.dirname(__file__),'simhei.ttf'), 30)
-    font2 = ImageFont.truetype(os.path.join(os.path.dirname(__file__),'simhei.ttf'), 25)
+    font = ImageFont.truetype(SIMHEI_PATH, 30)
+    font2 = ImageFont.truetype(SIMHEI_PATH, 25)
     
     # 创建Draw对象:
     image_text = Image.new('RGB', (450, 150), (255, 255, 255))
@@ -235,7 +237,7 @@ async def diary(bot, ev: CQEvent):
     img_width, img_height = image.size
     # 创建Font对象:
     font_size = img_width // 18
-    font = ImageFont.truetype(os.path.join(os.path.dirname(__file__),'simhei.ttf'), font_size)
+    font = ImageFont.truetype(SIMHEI_PATH, font_size)
     positions = measure(content, font_size, img_width)
     str_list = list(content)
     for pos in positions:
