@@ -8,7 +8,7 @@ XCW began seven or eight years ago as a bot for messaging apps. In the early day
 
 That changes what we want from a bot. In a busy QQ group, knowing **when to stay quiet** matters as much as knowing how to answer. Remembering a plan is useful only if XCW remembers who made it, which group it belongs to, and who gets to change it. These are architectural questions. They are why we are redesigning XCW for the next generation of human–AI interaction.
 
-**Project status** · This branch contains the Python Hoshino bot. The [DeepSeek Harness (dsh)](https://github.com/deepseek-ai/deepseek-harness) integration is in design. See the [architecture proposal](docs/architecture.md) for the migration plan.
+**Project status** · The Python Hoshino bot now includes a standalone [session load balancer](docs/architecture.md#worker-selection-prototype) for [DeepSeek Harness (dsh)](https://github.com/deepseek-ai/deepseek-harness). It runs in local tests. Live QQ messages still follow the original Hoshino handlers.
 
 ## What the next XCW should feel like
 

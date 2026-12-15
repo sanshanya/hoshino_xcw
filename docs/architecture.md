@@ -50,6 +50,27 @@ Run dsh as a separate local process. The diagram shows logical ownership. Existi
 4. Serialize turns within each session. Derive the session key from the bot account, conversation type, and group or private peer ID. Preserve the sender separately for permission checks.
 5. Deliver the final answer to the original conversation. On timeout, close the turn and discard late responses. Never retry through another chat listener.
 
+### Worker selection prototype
+
+The [Python worker pool](../XCW/Hoshino/dsh_pool.py) assigns new sessions to the available worker with the fewest active turns. Ties rotate. Existing sessions stay on their original worker so follow-up questions retain context. Each worker must still isolate its own sessions.
+
+```python
+from dsh_pool import Session, WorkerPool
+
+pool = WorkerPool(["worker-a", "worker-b"], slots=2)
+with pool.turn(Session("demo-bot", "group", "demo-room")) as worker:
+    print(worker)  # Keep the reservation until the entire response finishes.
+```
+
+Use one pool per ingress process. A duplicate turn, full worker, paused binding or exhausted session table raises `Busy`. The caller owns queueing and deadlines. Call `set_available(alias, False)` to drain a worker and `close_session(scope)` after a conversation ends. Idle bindings count toward the default 1,024-session limit. Bindings disappear on restart.
+
+The prototype does not start dsh, probe health or route live traffic. Before enabling it, persist session ownership and connect the adapter to the worker transport. Run the [offline tests](../tests/test_dsh_pool.py) from the repository root in PowerShell with Python 3.8+.
+
+```powershell
+$env:PYTHONPATH = "XCW/Hoshino"
+python -m unittest discover -s tests -p test_dsh_pool.py -v
+```
+
 ## 4. Integration contracts
 
 | Boundary | Required data | Enforced by |
