@@ -62,9 +62,25 @@ with pool.turn(Session("demo-bot", "group", "demo-room")) as worker:
     print(worker)  # Keep the reservation until the entire response finishes.
 ```
 
-Use one pool per ingress process. A duplicate turn, full worker, paused binding or exhausted session table raises `Busy`. The caller owns queueing and deadlines. Call `set_available(alias, False)` to drain a worker and `close_session(scope)` after a conversation ends. Idle bindings count toward the default 1,024-session limit. Bindings disappear on restart.
+Use one pool per ingress process. A duplicate turn, full worker, paused binding or exhausted session table raises `Busy`. The caller owns queueing and deadlines. Call `set_available(alias, False)` to drain a worker and `close_session(scope)` after a conversation ends. Idle bindings count toward the default 1,024-session limit. By default, bindings disappear on restart.
 
-The prototype does not start dsh, probe health or route live traffic. Before enabling it, persist session ownership and connect the adapter to the worker transport. Run the [offline tests](../tests/test_dsh_pool.py) from the repository root in PowerShell with Python 3.8+.
+#### Optional restart recovery
+
+To restore assignments, generate a random 32-byte key once with `secrets.token_hex(32)` and supply the same hex value through a secret manager on each start. Keep the file in a private directory outside the checkout.
+
+```python
+import os
+from pathlib import Path
+from dsh_pool import BindingFile, WorkerPool
+
+key = bytes.fromhex(os.environ["XCW_BINDING_KEY"])
+store = BindingFile(Path.home() / "xcw-bindings.json", key)
+pool = WorkerPool(["worker-a", "worker-b"], slots=2, store=store)
+```
+
+Give each file a single pool owner. The pool replaces the snapshot on assignment or closure. Each entry contains an HMAC of the session scope and a readable worker alias. Use stable aliases without credentials or internal addresses. A missing file starts an empty pool. A changed key or invalid snapshot stops initialization. If a worker disappears, its sessions return `Busy` until the worker returns or the caller explicitly closes them.
+
+Only assignments survive. Reapply health checks and pause settings on startup. The worker must retain its own history. The prototype does not start dsh, probe health or route live traffic. Run the [offline tests](../tests/test_dsh_pool.py) from the repository root in PowerShell with Python 3.8+.
 
 ```powershell
 $env:PYTHONPATH = "XCW/Hoshino"

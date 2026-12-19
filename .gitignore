@@ -53,3 +53,7 @@ wheels/
 pip-log.txt
 pip-delete-this-directory.txt
 
+# Optional local dsh worker affinity
+xcw-bindings.json
+.xcw-bindings-*
+
